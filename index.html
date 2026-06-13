@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sticky Nav Demo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; line-height: 1.6; }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
+    z-index: 1000;
+  }
+
+  nav.scrolled {
+    background-color: #1f2937;
+    padding: 10px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    transition: color 0.3s ease;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .nav-links li a:hover {
+    background-color: #fbbf24;
+    color: #1f2937;
+  }
+
+  /* style differences when not scrolled, e.g. transparent hero */
+  .hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4f46e5, #9333ea);
+    color: #fff;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+
+  section {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  section h2 { margin-bottom: 1rem; }
+  section p { margin-bottom: 1rem; color: #444; }
+  .alt-bg { background-color: #f3f4f6; }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="logo">MySite</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <h1>Welcome to MySite</h1>
+    <p>Scroll down to see the navbar change style.</p>
+  </div>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>This is a placeholder paragraph describing the company. The navigation bar above stays fixed at the top of the viewport regardless of scroll position, and switches from a transparent background to a solid dark background once you scroll past the hero section.</p>
+  <p>Hover over any of the navigation links to see them highlight with a different background and text color.</p>
+</section>
+
+<section id="services" class="alt-bg">
+  <h2>Our Services</h2>
+  <p>More placeholder content to allow scrolling. Resize the window or scroll slowly to observe the transition effect on the navbar as the "scrolled" class is toggled via JavaScript based on the scroll position.</p>
+  <p>Additional filler text to make the page tall enough for a meaningful scroll demonstration.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Final section of placeholder content. The fixed navigation remains visible here too, demonstrating that it is present across the entire page (and would be on every page of a real site if included in a shared layout/template).</p>
+  <p>End of demo content.</p>
+</section>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  const scrollThreshold = 50;
+
+  function handleScroll() {
+    if (window.scrollY > scrollThreshold) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+
+  window.addEventListener('scroll', handleScroll);
+  handleScroll();
+</script>
+
+</body>
+</html>
